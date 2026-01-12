@@ -1,0 +1,347 @@
+:root {
+  color-scheme: light;
+
+  --bg: #f4f1ea;
+  --paper: #ffffff;
+  --ink: #1a1a1a;
+  --muted: rgba(26, 26, 26, 0.62);
+  --line: rgba(26, 26, 26, 0.16);
+  --line-strong: rgba(26, 26, 26, 0.36);
+
+  /* 参考“杂志UI”的气质，但用更克制的冷色点缀，避免大红 */
+  --accent: #173b8f;
+
+  --shadow: 0 16px 46px rgba(0, 0, 0, 0.10);
+  --radius: 18px;
+
+  --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+  --font-body: 'Lato', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 56px 18px;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  background-image:
+    radial-gradient(900px 520px at 18% 12%, rgba(23, 59, 143, 0.10), transparent 60%),
+    radial-gradient(900px 520px at 86% 26%, rgba(0, 0, 0, 0.06), transparent 62%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  transform: translateY(-140%);
+  transition: transform 0.16s ease;
+  z-index: 100;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* index.html 的背景占位不再使用 */
+.bg-shape {
+  display: none;
+}
+
+.profile {
+  width: min(620px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.status-chip {
+  align-self: center;
+  font-size: 0.78rem;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--muted);
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.status-chip.error {
+  color: #7a271a;
+  border-color: rgba(180, 35, 24, 0.35);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* Header: Editorial */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  position: relative;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  box-shadow: 10px 12px 34px rgba(0, 0, 0, 0.12);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.avatar:hover img {
+  transform: scale(1.08);
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.profile-header h1::after {
+  content: ".";
+  color: var(--accent);
+}
+
+.tagline {
+  margin: 0;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.social-links {
+  display: flex;
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.social-link {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  opacity: 0.6;
+  transition: opacity 0.22s ease, transform 0.22s ease, color 0.22s ease;
+}
+
+.social-link:hover {
+  opacity: 1;
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.social-link svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* Links List: Table of contents (单列) */
+.cta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 16px;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-style: italic;
+  transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.cta-card:hover {
+  color: var(--bg);
+}
+
+.cta-card:hover::before {
+  transform: scaleY(1);
+}
+
+.cta-card::after {
+  content: "→";
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 300;
+  opacity: 0;
+  position: absolute;
+  right: 22px;
+  transform: translateX(-16px);
+  transition: opacity 0.4s ease, transform 0.4s ease, color 0.4s ease;
+}
+
+.cta-card:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--accent);
+}
+
+.cta-card.outline {
+  border-bottom: 1px dashed rgba(26, 26, 26, 0.28);
+  color: rgba(26, 26, 26, 0.58);
+  font-style: normal;
+}
+
+.cta-card.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cta-card.locked:hover {
+  color: rgba(26, 26, 26, 0.58);
+}
+
+.cta-card.locked:hover::before {
+  transform: scaleY(0);
+}
+
+.cta-divider {
+  display: none;
+}
+
+.footer {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.footer .footnote {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.48);
+}
+
+.cta-primary {
+  display: inline-block;
+  padding: 12px 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--accent);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.cta-primary:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 40px 16px;
+  }
+
+  .profile {
+    gap: 32px;
+  }
+
+  .profile-header h1 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
